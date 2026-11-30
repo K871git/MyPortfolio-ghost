@@ -70,7 +70,7 @@ export default function ResumeViewer({ identity }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="mt-12 max-w-2xl rounded-lg border border-border/10 bg-surface overflow-hidden shadow-[0_20px_60px_-20px_rgba(0,0,0,0.6)]"
+          className="mt-12 max-w-2xl glass-card rounded-lg overflow-hidden"
         >
           {/* Title bar */}
           <div className="flex items-center gap-2 px-4 py-3 border-b border-border/10 bg-elevated">

@@ -21,7 +21,7 @@ export default function SkillsIDE({ skills }) {
         <div className="mt-16 grid md:grid-cols-[260px_1fr] gap-4 items-start">
 
           {/* LEFT: Category explorer */}
-          <div className="rounded-lg overflow-hidden border border-border/10 bg-surface shadow-[0_20px_60px_-20px_rgba(0,0,0,0.6)]">
+          <div className="glass-card rounded-lg overflow-hidden">
             <div className="flex items-center gap-2 px-4 py-3 border-b border-border/10 bg-elevated">
               <span className="w-3 h-3 rounded-full bg-[#FF5F56]" />
               <span className="w-3 h-3 rounded-full bg-[#FFBD2E]" />
@@ -58,7 +58,7 @@ export default function SkillsIDE({ skills }) {
           </div>
 
           {/* RIGHT: Active category skill cards */}
-          <div className="rounded-lg overflow-hidden border border-border/10 bg-surface shadow-[0_20px_60px_-20px_rgba(0,0,0,0.6)] min-h-[260px]">
+          <div className="glass-card rounded-lg overflow-hidden min-h-[260px]">
             <div className="flex items-center gap-3 px-4 py-3 border-b border-border/10 bg-elevated">
               <span className="font-mono text-xs text-muted">
                 {activeCategory ? (

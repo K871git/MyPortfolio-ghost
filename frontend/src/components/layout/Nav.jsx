@@ -45,7 +45,6 @@ function GhostLogo({ onClick }) {
   return (
     <a
       href="#top"
-      data-cursor="interactive"
       onClick={onClick}
       data-cursor="logo"
       className="relative font-mono text-sm tracking-widest inline-flex items-center select-none group"

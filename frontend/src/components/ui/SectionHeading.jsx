@@ -20,27 +20,42 @@ export default function SectionHeading({ eyebrow, title, description }) {
       className="max-w-2xl"
     >
       {eyebrow && (
-        <motion.div variants={item} className="flex items-center gap-3 mb-4">
-          {/* Terminal prompt prefix */}
-          <span className="font-mono text-xs text-blue select-none" aria-hidden="true">❯_</span>
-          <span className="font-mono text-xs uppercase tracking-[0.25em] text-muted">{eyebrow}</span>
-          {/* Gradient separator line */}
+        <motion.div variants={item} className="flex items-center gap-3 mb-5">
+          {/* Terminal prompt — gradient */}
+          <span
+            className="font-mono text-xs select-none"
+            aria-hidden="true"
+            style={{
+              background: 'linear-gradient(90deg, rgb(var(--c-blue)), rgb(var(--c-orange) / 0.8))',
+              WebkitBackgroundClip: 'text',
+              backgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+            }}
+          >❯_</span>
+          <span className="font-mono text-[11px] uppercase tracking-[0.26em] text-muted/70">{eyebrow}</span>
+          {/* Gradient separator */}
           <span
             className="h-px flex-1 max-w-28"
             style={{
-              background: 'linear-gradient(90deg, rgb(var(--c-blue) / 0.4) 0%, transparent 100%)',
+              background: 'linear-gradient(90deg, rgb(var(--c-blue) / 0.35) 0%, rgb(var(--c-orange) / 0.15) 60%, transparent 100%)',
             }}
           />
         </motion.div>
       )}
 
       {title && (
-        <motion.h2
-          variants={item}
-          className="font-display text-4xl md:text-5xl font-semibold text-ink leading-[1.1]"
-        >
-          {title}
-        </motion.h2>
+        <motion.div variants={item}>
+          <h2 className="font-display text-4xl md:text-5xl font-semibold text-ink leading-[1.1]">
+            {title}
+          </h2>
+          {/* Gradient accent bar under title */}
+          <div
+            className="mt-4 h-[2px] w-16 rounded-full"
+            style={{
+              background: 'linear-gradient(90deg, rgb(var(--c-blue)) 0%, rgb(var(--c-orange) / 0.6) 100%)',
+            }}
+          />
+        </motion.div>
       )}
 
       {description && (

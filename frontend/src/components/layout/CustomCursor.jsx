@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 
 const CRANIUM_D =
@@ -14,22 +14,46 @@ export default function CustomCursor() {
   const y    = useSpring(rawY, SPRING);
 
   const [active,  setActive]  = useState(false);
-  const [ghost,   setGhost]   = useState(false);   // transparent skull over logo
+  const [ghost,   setGhost]   = useState(false);
   const [visible, setVisible] = useState(false);
+  const [isLight, setIsLight] = useState(false);
+  const [blink,   setBlink]   = useState(false);
+  const blinkTimer = useRef(null);
 
+  // Sync to light/dark theme via class on <html>
+  useEffect(() => {
+    const root = document.documentElement;
+    const sync = () => setIsLight(root.classList.contains('light'));
+    sync();
+    const obs = new MutationObserver(sync);
+    obs.observe(root, { attributes: true, attributeFilter: ['class'] });
+    return () => obs.disconnect();
+  }, []);
+
+  // Natural blink loop — close 140ms, then random 2.5–4.5 s until next
+  useEffect(() => {
+    const doBlink = () => {
+      setBlink(true);
+      setTimeout(() => {
+        setBlink(false);
+        blinkTimer.current = setTimeout(doBlink, 2500 + Math.random() * 2000);
+      }, 140);
+    };
+    blinkTimer.current = setTimeout(doBlink, 1800 + Math.random() * 1200);
+    return () => clearTimeout(blinkTimer.current);
+  }, []);
+
+  // Mouse tracking
   useEffect(() => {
     const onMove = (e) => {
       rawX.set(e.clientX);
       rawY.set(e.clientY);
       if (!visible) setVisible(true);
     };
-
     const onOver = (e) => {
       setActive(Boolean(e.target.closest('a, button, [data-cursor="interactive"]')));
-      // ghost = cursor becomes see-through so you can read the logo through it
       setGhost(Boolean(e.target.closest('[data-cursor="logo"]')));
     };
-
     window.addEventListener('mousemove', onMove, { passive: true });
     window.addEventListener('mouseover',  onOver, { passive: true });
     return () => {
@@ -39,6 +63,13 @@ export default function CustomCursor() {
   }, [visible, rawX, rawY]);
 
   const size = active || ghost ? 42 : 20;
+
+  // Dark mode → light skull; Light mode → dark skull
+  const bodyFill = isLight ? '#111111' : '#FAFAFA';
+  const featureFill = isLight ? '#F0F0F0' : '#050505';
+
+  // Eye ry: 10 = open, 0.6 = closed
+  const eyeRy = blink ? 0.6 : 10;
 
   return (
     <motion.div
@@ -59,7 +90,7 @@ export default function CustomCursor() {
         height="100%"
         animate={{
           opacity: ghost ? 0.52 : 1,
-          filter:  ghost
+          filter: ghost
             ? 'drop-shadow(0 0 6px rgba(79,140,255,0.7))'
             : active
               ? 'drop-shadow(0 0 7px rgba(79,140,255,0.9))'
@@ -67,44 +98,56 @@ export default function CustomCursor() {
         }}
         transition={{ duration: 0.22 }}
       >
-        {/* Skull body — transparent outline when ghost, solid otherwise */}
+        {/* Skull body */}
         <motion.path
           d={CRANIUM_D}
           animate={{
-            fill:        ghost ? 'rgba(0,0,0,0)'      : active ? '#4F8CFF' : '#FAFAFA',
+            fill:        ghost ? 'rgba(0,0,0,0)'        : active ? '#4F8CFF' : bodyFill,
             stroke:      ghost ? 'rgba(79,140,255,0.9)' : 'none',
             strokeWidth: ghost ? 2.5 : 0,
           }}
           transition={{ duration: 0.2 }}
         />
 
-        {/* Left eye */}
+        {/* Left eye — blinks via ry */}
         <motion.ellipse
-          cx="35" cy="38" rx="9" ry="10"
+          cx="35" cy="38" rx="9"
           animate={{
-            fill:        ghost ? 'rgba(0,0,0,0)'      : '#050505',
+            ry: eyeRy,
+            fill:        ghost ? 'rgba(0,0,0,0)'        : featureFill,
             stroke:      ghost ? 'rgba(79,140,255,0.6)' : 'none',
             strokeWidth: ghost ? 1.5 : 0,
           }}
-          transition={{ duration: 0.2 }}
+          transition={{
+            ry:     { duration: blink ? 0.07 : 0.11, ease: blink ? 'easeIn' : 'easeOut' },
+            fill:        { duration: 0.2 },
+            stroke:      { duration: 0.2 },
+            strokeWidth: { duration: 0.2 },
+          }}
         />
 
-        {/* Right eye */}
+        {/* Right eye — blinks via ry */}
         <motion.ellipse
-          cx="65" cy="38" rx="9" ry="10"
+          cx="65" cy="38" rx="9"
           animate={{
-            fill:        ghost ? 'rgba(0,0,0,0)'      : '#050505',
+            ry: eyeRy,
+            fill:        ghost ? 'rgba(0,0,0,0)'        : featureFill,
             stroke:      ghost ? 'rgba(79,140,255,0.6)' : 'none',
             strokeWidth: ghost ? 1.5 : 0,
           }}
-          transition={{ duration: 0.2 }}
+          transition={{
+            ry:     { duration: blink ? 0.07 : 0.11, ease: blink ? 'easeIn' : 'easeOut' },
+            fill:        { duration: 0.2 },
+            stroke:      { duration: 0.2 },
+            strokeWidth: { duration: 0.2 },
+          }}
         />
 
         {/* Nose */}
         <motion.path
           d={NOSE}
           animate={{
-            fill:        ghost ? 'rgba(0,0,0,0)'      : '#050505',
+            fill:        ghost ? 'rgba(0,0,0,0)'        : featureFill,
             stroke:      ghost ? 'rgba(79,140,255,0.5)' : 'none',
             strokeWidth: ghost ? 1.5 : 0,
           }}

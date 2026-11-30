@@ -15,6 +15,7 @@ import ContactTerminal from './components/contact/ContactTerminal';
 import usePortfolioStore from './store/usePortfolioStore';
 import useTheme from './hooks/useTheme';
 import ThemeTransition from './components/ui/ThemeTransition';
+import ScrollToTop from './components/ui/ScrollToTop';
 
 export default function App() {
   const bootComplete   = usePortfolioStore((s) => s.bootComplete);
@@ -73,6 +74,7 @@ export default function App() {
           </main>
 
           <Footer identity={identity} contact={contact} />
+          <ScrollToTop />
         </div>
       )}
     </>

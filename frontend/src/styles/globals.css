@@ -44,23 +44,121 @@ body, main, header, nav, footer, section,
     box-shadow       0.25s ease;
 }
 
-/* ─── Glassmorphism utilities ─────────────────────────────────────────────── */
+/* ─── Glassmorphism system ────────────────────────────────────────────────── */
+
+/*
+ * Three tiers of glass depth:
+ *   glass-panel  → floating elements  (terminal, tooltips, overlays)
+ *   glass-card   → section cards      (IDE panels, resume, skill cards)
+ *   glass-header → sticky nav / bars
+ *
+ * Light-mode overrides live below each rule.
+ */
+
+/* Tier 1 — Floating panel: strong blur, bright top highlight */
 .glass-panel {
-  background:              rgb(var(--c-surface) / 0.78);
-  backdrop-filter:         blur(20px) saturate(1.2);
-  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  background:              rgb(var(--c-surface) / 0.76);
+  backdrop-filter:         blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
   border:                  1px solid rgb(var(--c-border) / 0.1);
   box-shadow:
-    0 24px 70px -20px rgb(var(--c-bg) / 0.6),
-    inset 0 1px 0 rgb(var(--c-border) / 0.1),
-    inset 0 -1px 0 rgb(var(--c-bg) / 0.1);
+    0 0 0 0.5px rgb(var(--c-border) / 0.05),
+    0 28px 70px -20px rgb(var(--c-bg) / 0.65),
+    inset 0 1.5px 0 rgb(var(--c-border) / 0.14),
+    inset 0 -1px 0  rgb(var(--c-bg) / 0.12),
+    inset 0 0 40px  rgb(var(--c-blue) / 0.015);
 }
 
+:root.light .glass-panel {
+  background:              rgba(255, 255, 255, 0.72);
+  backdrop-filter:         blur(28px) saturate(1.6);
+  -webkit-backdrop-filter: blur(28px) saturate(1.6);
+  border-color:            rgba(0, 0, 0, 0.07);
+  box-shadow:
+    0 28px 70px -20px rgba(0, 0, 0, 0.1),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    inset 0 0 1px   rgba(255, 255, 255, 0.5);
+}
+
+/* Tier 2 — Card: lighter glass for content cards */
+.glass-card {
+  position:                relative;
+  background:              rgb(var(--c-surface) / 0.65);
+  backdrop-filter:         blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  border:                  1px solid rgb(var(--c-border) / 0.08);
+  box-shadow:
+    0 8px 32px -8px  rgb(var(--c-bg) / 0.5),
+    inset 0 1px 0    rgb(var(--c-border) / 0.1),
+    inset 0 -1px 0   rgb(var(--c-bg) / 0.06);
+  transition:
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/* Gradient top-edge highlight on every glass card */
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgb(var(--c-blue) / 0.4) 35%,
+    rgb(var(--c-orange) / 0.25) 65%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.glass-card:hover {
+  border-color: rgb(var(--c-blue) / 0.14);
+  box-shadow:
+    0 8px 32px -8px  rgb(var(--c-bg) / 0.5),
+    0 0 0 1px        rgb(var(--c-blue) / 0.06),
+    inset 0 1px 0    rgb(var(--c-border) / 0.14),
+    inset 0 -1px 0   rgb(var(--c-bg) / 0.06);
+}
+
+:root.light .glass-card {
+  background:              rgba(255, 255, 255, 0.78);
+  backdrop-filter:         blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border-color:            rgba(0, 0, 0, 0.06);
+  box-shadow:
+    0 8px 32px -8px  rgba(0, 0, 0, 0.08),
+    inset 0 1px 0    rgba(255, 255, 255, 0.9);
+}
+
+:root.light .glass-card::before {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(37, 99, 235, 0.25) 35%,
+    rgba(180, 60, 10, 0.15) 65%,
+    transparent 100%
+  );
+}
+
+/* Tier 3 — Header / sticky bar */
 .glass-header {
-  background:              rgb(var(--c-elevated) / 0.85);
-  backdrop-filter:         blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom:           1px solid rgb(var(--c-border) / 0.08);
+  background:              rgb(var(--c-elevated) / 0.82);
+  backdrop-filter:         blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  border-bottom:           1px solid rgb(var(--c-border) / 0.07);
+  box-shadow:              0 1px 0 rgb(var(--c-border) / 0.04);
+}
+
+:root.light .glass-header {
+  background:              rgba(243, 245, 250, 0.88);
+  backdrop-filter:         blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  border-bottom-color:     rgba(0, 0, 0, 0.06);
+  box-shadow:              0 1px 20px rgba(0, 0, 0, 0.06);
 }
 
 /* ─── Base ────────────────────────────────────────────────────────────────── */
@@ -205,9 +303,15 @@ a, button, [role="button"] {
   );
 }
 
-/* Alternate section background tint for visual rhythm */
+/* Alternate section — subtle directional gradient for visual rhythm */
 .section-alt {
-  background-color: rgb(var(--c-surface) / 0.35);
+  background-image: linear-gradient(
+    160deg,
+    rgb(var(--c-surface) / 0.45) 0%,
+    rgb(var(--c-blue) / 0.018) 45%,
+    rgb(var(--c-orange) / 0.012) 70%,
+    rgb(var(--c-surface) / 0.35) 100%
+  );
 }
 
 .container-os {
@@ -321,6 +425,15 @@ a, button, [role="button"] {
   background: linear-gradient(90deg, rgb(var(--c-blue)), rgb(var(--c-orange)));
   -webkit-background-clip: text;
   background-clip: text;
+  color: transparent;
+}
+
+/* Diagonal brand gradient — use on headings, numbers, logos */
+.text-gradient-brand {
+  background: linear-gradient(135deg, rgb(var(--c-blue)) 0%, rgb(var(--c-orange)) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   color: transparent;
 }
 

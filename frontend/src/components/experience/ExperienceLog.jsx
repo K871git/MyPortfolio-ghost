@@ -76,9 +76,7 @@ function CommitEntry({ exp, index }) {
             transition={{ type: 'spring', stiffness: 180, damping: 26 }}
             className="overflow-hidden"
           >
-            <div className="mt-5 rounded-xl border border-blue/10 bg-elevated/30 p-5 space-y-6"
-              style={{ backdropFilter: 'blur(8px)' }}
-            >
+            <div className="mt-5 glass-card rounded-xl p-5 space-y-6" style={{ borderColor: 'rgb(var(--c-blue)/0.12)' }}>
               {exp.description && (
                 <p className="text-ink/85 leading-relaxed max-w-2xl text-sm">{exp.description}</p>
               )}
